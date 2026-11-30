@@ -21,6 +21,7 @@ Each meta commit pins the workspace projects as Git submodules under `projects/`
 | [prism-callee](https://github.com/baldaworks/prism-callee) | Run Prism workflows through Callee agents |
 | [promptkitty](https://github.com/baldaworks/promptkitty) | Discover and assemble PromptKit prompts and workflows |
 | [runtime](https://github.com/baldaworks/runtime) | Reusable Go packages for building agent runtimes |
+| [svod](https://github.com/baldaworks/svod) | Edit Open Knowledge Format documents through MCP and Git |
 
 ## Get started
 

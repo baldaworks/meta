@@ -40,6 +40,17 @@ includes:
     dir: ./projects/mcpdump
 
 tasks:
+  repo:
+    desc: Manage a product repository on GitHub
+    cmds:
+      - gh repo {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
+
+  beads:
+    desc: Run Beads in the workspace tracker
+    dir: '{{.TRACKER_DIR | default .ROOT_DIR}}'
+    cmds:
+      - bd {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
+
   init:
     desc: Check out the recorded project pins and install the locked workspace skills locally
     cmds:
@@ -149,7 +160,7 @@ tasks:
     requires:
       vars:
         - name: PROJECT
-          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, balda, boyan, callee, codex-acp, go-actorlayer, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime]
+          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, balda, boyan, callee, codex-acp, go-actorlayer, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime, svod]
     env:
       SIBLING_DIR: '{{.PROJECTS_DIR}}/{{.PROJECT}}'
     cmds:

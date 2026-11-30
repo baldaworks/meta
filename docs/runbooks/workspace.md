@@ -19,6 +19,14 @@ task sync:pins
 
 ## Sync a standalone checkout
 
+To inspect the Svod release story from a fresh pinned checkout, restore the product tracker and read the story from the meta root.
+
+```sh
+task beads TRACKER_DIR=projects/svod -- bootstrap --yes
+task beads TRACKER_DIR=projects/svod -- show svod-xak --long
+task beads TRACKER_DIR=projects/svod -- children svod-xak
+```
+
 Fetch updates in the standalone clone and show its current branch status.
 
 ```sh

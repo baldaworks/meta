@@ -49,3 +49,6 @@
 [submodule "runtime"]
 	path = projects/runtime
 	url = https://github.com/baldaworks/runtime.git
+[submodule "svod"]
+	path = projects/svod
+	url = https://github.com/baldaworks/svod.git
