@@ -9,13 +9,25 @@ async function main() {
             const page = await browser.newPage({viewport:{width,height:850}});
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
-            await page.goto('http://localhost:18097/schedules');
+            const origin = 'https://balda.metalagman.dev';
+            const assetErrors = [];
+            page.on('response', response => {
+                const url = new URL(response.url());
+                if (url.origin === origin && ['script', 'stylesheet', 'font', 'image'].includes(response.request().resourceType())) {
+                    if (!url.pathname.startsWith('/v2/') || !response.ok()) assetErrors.push([response.status(), url.pathname]);
+                }
+            });
+            await page.goto(origin + (width === 1280 ? '/v2' : '/v2/'));
             await page.getByRole('heading', {name:'Sign in'}).waitFor();
-            assert.equal(new URL(page.url()).pathname, '/login');
+            assert.equal(new URL(page.url()).pathname, '/v2/login');
             await page.getByLabel('Username').fill('smoke-' + randomUUID());
             await page.getByLabel('Password').fill(randomUUID());
             await page.getByRole('button', {name:'Sign in'}).click();
             await page.getByRole('alert').filter({hasText:'Incorrect username or password.'}).waitFor();
+            const cookies = await page.context().cookies();
+            const session = cookies.find(cookie => cookie.name.endsWith('_session'));
+            assert.ok(session?.secure && session.httpOnly && session.path === '/v2');
+            assert.deepEqual(assetErrors, []);
             assert.deepEqual(errors, []);
             await page.close();
             console.log('Login form, invalid-credential feedback and CSRF verified at width', width);

@@ -70,7 +70,7 @@ tasks:
       - gh pr {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
 
   backoffice:v2:browser-smoke:
-    desc: Check the deployed Backoffice login over the mf port-forward
+    desc: Check the published Backoffice login at /v2 on mf
     vars:
       E2E_DIR: '{{.ROOT_DIR}}/projects/balda/qa/backoffice-e2e'
     env:
