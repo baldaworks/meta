@@ -69,6 +69,16 @@ tasks:
     cmds:
       - gh pr {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
 
+  backoffice:v2:browser-smoke:
+    desc: Check the deployed Backoffice login over the mf port-forward
+    vars:
+      E2E_DIR: '{{.ROOT_DIR}}/projects/balda/qa/backoffice-e2e'
+    env:
+      E2E_DIR: '{{.E2E_DIR}}'
+    cmds:
+      - test -d "$E2E_DIR/node_modules/playwright" || npm ci --prefix "$E2E_DIR" --no-audit --no-fund
+      - node scripts/backoffice-v2-browser.cjs
+
   backoffice:stitch:import:
     desc: Capture a new Balda QA baseline and upload it to Stitch
     cmds:
@@ -160,7 +170,7 @@ tasks:
     requires:
       vars:
         - name: PROJECT
-          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, backoffice-v2, balda, boyan, callee, codex-acp, go-actorlayer, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime, svod]
+          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, backoffice-v2, balda, balda-assistant, boyan, callee, codex-acp, go-actorlayer, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime, svod]
     env:
       SIBLING_DIR: '{{.PROJECTS_DIR}}/{{.PROJECT}}'
     cmds:
