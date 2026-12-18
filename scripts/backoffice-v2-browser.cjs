@@ -4,12 +4,12 @@ const {randomUUID} = require('node:crypto');
 
 async function checkSidebarTheme(page, width) {
     // Render the real Overview bundle with synthetic Inertia props in this browser only.
-    await page.route('**/v2/login', async route => {
+    await page.route('**/login', async route => {
         const response = await route.fetch();
         const html = (await response.text()).replace(
             /(<script data-page="app" type="application\/json">)(.*?)(<\/script>)/s,
             (_, open, json, close) => open + JSON.stringify({
-                ...JSON.parse(json), component: 'Overview', url: '/v2', props: {total: 0, errors: {}},
+                ...JSON.parse(json), component: 'Overview', url: '/', props: {total: 0, errors: {}},
             }) + close,
         );
         await route.fulfill({response, body: html});
@@ -44,19 +44,19 @@ async function main() {
             page.on('response', response => {
                 const url = new URL(response.url());
                 if (url.origin === origin && ['script', 'stylesheet', 'font', 'image'].includes(response.request().resourceType())) {
-                    if (!url.pathname.startsWith('/v2/') || !response.ok()) assetErrors.push([response.status(), url.pathname]);
+                    if (!/^\/(build|theme)\//.test(url.pathname) || !response.ok()) assetErrors.push([response.status(), url.pathname]);
                 }
             });
-            await page.goto(origin + (width === 1280 ? '/v2' : '/v2/'));
+            await page.goto(origin + (width === 1280 ? '/' : '/integrations'));
             await page.getByRole('heading', {name:'Sign in'}).waitFor();
-            assert.equal(new URL(page.url()).pathname, '/v2/login');
+            assert.equal(new URL(page.url()).pathname, '/login');
             await page.getByLabel('Username').fill('smoke-' + randomUUID());
             await page.getByLabel('Password').fill(randomUUID());
             await page.getByRole('button', {name:'Sign in'}).click();
             await page.getByRole('alert').filter({hasText:'Incorrect username or password.'}).waitFor();
             const cookies = await page.context().cookies();
             const session = cookies.find(cookie => cookie.name.endsWith('_session'));
-            assert.ok(session?.secure && session.httpOnly && session.path === '/v2');
+            assert.ok(session?.secure && session.httpOnly && session.path === '/');
             assert.deepEqual(assetErrors, []);
             await checkSidebarTheme(page, width);
             assert.deepEqual(errors, []);
