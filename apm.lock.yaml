@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-11-23T21:50:46.600644+00:00'
+generated_at: '2026-12-18T05:09:26.448766+00:00'
 apm_version: 0.28.0
 dependencies:
 - repo_url: _local/balda-backoffice
@@ -381,7 +381,147 @@ dependencies:
     .agents/skills/taste-design/SKILL.md: sha256:0defa03017d146592053a86dc5c004fb4f4ea0df97771aaa813ebaab3bf6f339
     .agents/skills/taste-design/resources/DESIGN.md: sha256:d6bd72a44725e0d8fe40642559863c4c2eae5e4a6bd3b5f204d1cc0c7c5482fa
   content_hash: sha256:5402659dbadfbe6e071bf2b4429fe2e815ebe1f9d885f312ae78c11297ed0ab5
+- repo_url: laravel/go
+  name: auth-and-authorization
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/auth-and-authorization
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/auth-and-authorization
+  - .agents/skills/auth-and-authorization/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/auth-and-authorization/SKILL.md: sha256:a656f038c84a2802f1d9ef994dc1dae6545841836bfcfcdb545f4826a6cc8471
+  content_hash: sha256:caa87c002348a3508b92b9c84db4b01277192bd854929041f1c02cfca1482b47
+- repo_url: laravel/go
+  name: database-and-models
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/database-and-models
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/database-and-models
+  - .agents/skills/database-and-models/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/database-and-models/SKILL.md: sha256:6a20d56ccf5d99c140ec2d2e73da6fe8a65457fc4610b31a1a05fb7f8a1dabf1
+  content_hash: sha256:90f0da5c1f732b06647c4149382ae930273d32e49e4b1b32747ac2c068172310
+- repo_url: laravel/go
+  name: inertia-frontend
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/inertia-frontend
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/inertia-frontend
+  - .agents/skills/inertia-frontend/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/inertia-frontend/SKILL.md: sha256:ddee4173e83e863c41f162a0605b1ddd784a8cb0222b9cc94f3c862d763a5a8d
+  content_hash: sha256:92f7c87a27b6b8c994e5c86d4029c04f5e01bff47ffbcda4d25ff1b60e502023
+- repo_url: laravel/go
+  name: queues-and-workflows
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/queues-and-workflows
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/queues-and-workflows
+  - .agents/skills/queues-and-workflows/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/queues-and-workflows/SKILL.md: sha256:7713aea7942853ca0ef55425a718ad3d06bc861a2fc6f0a9ac9bb8bd6e8383b9
+  content_hash: sha256:e98d47e66e94b8f2ac274de42911ac7fe898567049ab5a99551f831787436db8
+- repo_url: laravel/go
+  name: testing-laravel-go-apps
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/testing-laravel-go-apps
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/testing-laravel-go-apps
+  - .agents/skills/testing-laravel-go-apps/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/testing-laravel-go-apps/SKILL.md: sha256:ff3c8baae0094dd068a734ea9438d2f35e64787a4529b25ee391fa5ece5d88ad
+  content_hash: sha256:6455126b6aa4655ed53fbaa352cf3985cac3baa75ed9143850b63936b1334539
+- repo_url: laravel/go
+  name: upgrading-laravel-go
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/upgrading-laravel-go
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/upgrading-laravel-go
+  - .agents/skills/upgrading-laravel-go/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/upgrading-laravel-go/SKILL.md: sha256:1a83da421f57421d9efcf9ba2c6b213483d6857926f49d285b59e3ca07053f1e
+  content_hash: sha256:2f9bcca7fce8d842b129a794a0157cc901b01d1cd72e89cb9efeffb49184f737
+- repo_url: laravel/go
+  name: validation-and-input
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/validation-and-input
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/validation-and-input
+  - .agents/skills/validation-and-input/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/validation-and-input/SKILL.md: sha256:445ac108392ea9eb53c5132227795a01e9cc27519099bc44fac6afc32194731f
+  content_hash: sha256:702b59066377ca063b85102433cfbe086d7f9b45fa99131f8266afe6595a7718
+- repo_url: laravel/go
+  name: writing-laravel-go-apps
+  host: github.com
+  resolved_commit: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  resolved_ref: 6f005f8fb63e8beddbe2ee063b87bc764afaa156
+  version: unknown
+  virtual_path: .agents/skills/writing-laravel-go-apps
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/writing-laravel-go-apps
+  - .agents/skills/writing-laravel-go-apps/SKILL.md
+  - .agents/skills/writing-laravel-go-apps/scripts/docs-path.sh
+  deployed_file_hashes:
+    .agents/skills/writing-laravel-go-apps/SKILL.md: sha256:96cef7dd3bd5b5d4a1ce030f333e0e5b756859581c397abff110dde9093c459c
+    .agents/skills/writing-laravel-go-apps/scripts/docs-path.sh: sha256:a74cd083eb0b8642483b65808d10274b8dcabb80c0d7da5cbf645de2a3df0003
+  content_hash: sha256:d8a419a6b6ba42b9d2b22003ffb8d84bcb1f2ddcea11ce398109e72ab58e8c42
 deployments:
+- kind: project-relative
+  target: codex
+  value: .agents/skills/auth-and-authorization
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/auth-and-authorization
+  active_owner: laravel/go/.agents/skills/auth-and-authorization
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/auth-and-authorization/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/auth-and-authorization
+  active_owner: laravel/go/.agents/skills/auth-and-authorization
+  content_hash: sha256:a656f038c84a2802f1d9ef994dc1dae6545841836bfcfcdb545f4826a6cc8471
 - kind: project-relative
   target: codex
   value: .agents/skills/balda-backoffice
@@ -418,6 +558,24 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-design/skills/code-to-design
   active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/code-to-design
   content_hash: sha256:1daafb1d89d6e18574edc33818b992b7af59aaeb2960134dfc818ea0f53b2455
+- kind: project-relative
+  target: codex
+  value: .agents/skills/database-and-models
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/database-and-models
+  active_owner: laravel/go/.agents/skills/database-and-models
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/database-and-models/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/database-and-models
+  active_owner: laravel/go/.agents/skills/database-and-models
+  content_hash: sha256:6a20d56ccf5d99c140ec2d2e73da6fe8a65457fc4610b31a1a05fb7f8a1dabf1
 - kind: project-relative
   target: codex
   value: .agents/skills/design-md
@@ -672,6 +830,24 @@ deployments:
   content_hash: sha256:8ca5c0cf251a6801d0bdccf5cf59271be172f7c2fd83b298c54d9b3ceb498fdf
 - kind: project-relative
   target: codex
+  value: .agents/skills/inertia-frontend
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/inertia-frontend
+  active_owner: laravel/go/.agents/skills/inertia-frontend
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/inertia-frontend/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/inertia-frontend
+  active_owner: laravel/go/.agents/skills/inertia-frontend
+  content_hash: sha256:ddee4173e83e863c41f162a0605b1ddd784a8cb0222b9cc94f3c862d763a5a8d
+- kind: project-relative
+  target: codex
   value: .agents/skills/manage-design-system
   runtime: null
   scope: project
@@ -706,6 +882,24 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-design/skills/manage-design-system
   active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/manage-design-system
   content_hash: sha256:b0d4f0d80127c3f576ddb3412543e7f99dcd08c3e88c9712987c3c7359c613f0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/queues-and-workflows
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/queues-and-workflows
+  active_owner: laravel/go/.agents/skills/queues-and-workflows
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/queues-and-workflows/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/queues-and-workflows
+  active_owner: laravel/go/.agents/skills/queues-and-workflows
+  content_hash: sha256:7713aea7942853ca0ef55425a718ad3d06bc861a2fc6f0a9ac9bb8bd6e8383b9
 - kind: project-relative
   target: codex
   value: .agents/skills/react-components
@@ -1239,6 +1433,42 @@ deployments:
   content_hash: sha256:d6bd72a44725e0d8fe40642559863c4c2eae5e4a6bd3b5f204d1cc0c7c5482fa
 - kind: project-relative
   target: codex
+  value: .agents/skills/testing-laravel-go-apps
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/testing-laravel-go-apps
+  active_owner: laravel/go/.agents/skills/testing-laravel-go-apps
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/testing-laravel-go-apps/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/testing-laravel-go-apps
+  active_owner: laravel/go/.agents/skills/testing-laravel-go-apps
+  content_hash: sha256:ff3c8baae0094dd068a734ea9438d2f35e64787a4529b25ee391fa5ece5d88ad
+- kind: project-relative
+  target: codex
+  value: .agents/skills/upgrading-laravel-go
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/upgrading-laravel-go
+  active_owner: laravel/go/.agents/skills/upgrading-laravel-go
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/upgrading-laravel-go/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/upgrading-laravel-go
+  active_owner: laravel/go/.agents/skills/upgrading-laravel-go
+  content_hash: sha256:1a83da421f57421d9efcf9ba2c6b213483d6857926f49d285b59e3ca07053f1e
+- kind: project-relative
+  target: codex
   value: .agents/skills/upload-to-stitch
   runtime: null
   scope: project
@@ -1264,3 +1494,48 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-design/skills/upload-to-stitch
   active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/upload-to-stitch
   content_hash: sha256:8a1313edc967b0edf37074184f43252ccccbf9353f02a7f51f9e8950f96a086a
+- kind: project-relative
+  target: codex
+  value: .agents/skills/validation-and-input
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/validation-and-input
+  active_owner: laravel/go/.agents/skills/validation-and-input
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/validation-and-input/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/validation-and-input
+  active_owner: laravel/go/.agents/skills/validation-and-input
+  content_hash: sha256:445ac108392ea9eb53c5132227795a01e9cc27519099bc44fac6afc32194731f
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-laravel-go-apps
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/writing-laravel-go-apps
+  active_owner: laravel/go/.agents/skills/writing-laravel-go-apps
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-laravel-go-apps/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/writing-laravel-go-apps
+  active_owner: laravel/go/.agents/skills/writing-laravel-go-apps
+  content_hash: sha256:96cef7dd3bd5b5d4a1ce030f333e0e5b756859581c397abff110dde9093c459c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-laravel-go-apps/scripts/docs-path.sh
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/writing-laravel-go-apps
+  active_owner: laravel/go/.agents/skills/writing-laravel-go-apps
+  content_hash: sha256:a74cd083eb0b8642483b65808d10274b8dcabb80c0d7da5cbf645de2a3df0003
