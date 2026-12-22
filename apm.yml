@@ -7,6 +7,14 @@ targets:
 dependencies:
   apm:
     - ./skills/balda-backoffice
+    - laravel/go/.agents/skills/auth-and-authorization#6f005f8fb63e8beddbe2ee063b87bc764afaa156
+    - laravel/go/.agents/skills/database-and-models#6f005f8fb63e8beddbe2ee063b87bc764afaa156
+    - laravel/go/.agents/skills/inertia-frontend#6f005f8fb63e8beddbe2ee063b87bc764afaa156
+    - laravel/go/.agents/skills/queues-and-workflows#6f005f8fb63e8beddbe2ee063b87bc764afaa156
+    - laravel/go/.agents/skills/testing-laravel-go-apps#6f005f8fb63e8beddbe2ee063b87bc764afaa156
+    - laravel/go/.agents/skills/upgrading-laravel-go#6f005f8fb63e8beddbe2ee063b87bc764afaa156
+    - laravel/go/.agents/skills/validation-and-input#6f005f8fb63e8beddbe2ee063b87bc764afaa156
+    - laravel/go/.agents/skills/writing-laravel-go-apps#6f005f8fb63e8beddbe2ee063b87bc764afaa156
     - google-labs-code/stitch-skills/plugins/stitch-build/skills/react-components#9f4e828e77634e230978be45fec5501554dbe4b2
     - google-labs-code/stitch-skills/plugins/stitch-build/skills/react-native#9f4e828e77634e230978be45fec5501554dbe4b2
     - google-labs-code/stitch-skills/plugins/stitch-build/skills/react-vite-dashboard#9f4e828e77634e230978be45fec5501554dbe4b2
