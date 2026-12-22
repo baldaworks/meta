@@ -1,5 +1,4 @@
 lockfile_version: '4'
-generated_at: '2026-12-22T17:35:17.953393+00:00'
 apm_version: 1.0.0
 manifest_targets:
 - codex
@@ -28,6 +27,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/react-components
+  - .agents/skills/react-components/LICENSE
   - .agents/skills/react-components/README.md
   - .agents/skills/react-components/SKILL.md
   - .agents/skills/react-components/examples/gold-standard-card.tsx
@@ -41,6 +41,7 @@ dependencies:
   - .agents/skills/react-components/scripts/validate.js
   - .agents/skills/react-components/test/classname-expressions.test.js
   deployed_file_hashes:
+    .agents/skills/react-components/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/react-components/README.md: sha256:f000ddbcecffe54f5615b61ccc796a7b01305e95283f8c03f0d025c576b8bab9
     .agents/skills/react-components/SKILL.md: sha256:a978bf8fb135c69f944432dfa4166d6a88903c524ed4be51899a226f7daa223e
     .agents/skills/react-components/examples/gold-standard-card.tsx: sha256:c7b168b1ad6e81dbdb06a5a1cc9e4598f14c97abfbb0d15cfe36b3f4152ac4b2
@@ -54,6 +55,10 @@ dependencies:
     .agents/skills/react-components/scripts/validate.js: sha256:189e92116ba650f612db2f08d884857c8d90973d33a52be32418d6abf5b762b4
     .agents/skills/react-components/test/classname-expressions.test.js: sha256:b9b1e66f34571fdcaad0bf6f476d30b599c67e396b8c27a60425beb27024d0a7
   content_hash: sha256:90543a0991802a06381c51235e1399614aabaeccfd5cec7183c5400a3ed92c85
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch::react-native
   host: github.com
@@ -65,6 +70,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/react-native
+  - .agents/skills/react-native/LICENSE
   - .agents/skills/react-native/README.md
   - .agents/skills/react-native/SKILL.md
   - .agents/skills/react-native/examples/gold-standard-card.tsx
@@ -76,6 +82,7 @@ dependencies:
   - .agents/skills/react-native/scripts/validate.js
   - .agents/skills/react-native/test/intrinsic-elements.test.js
   deployed_file_hashes:
+    .agents/skills/react-native/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/react-native/README.md: sha256:222dd15af84e8201a031f01a35fe8c17cc0f978d718b3d55e4fbdf8ba81f9d2e
     .agents/skills/react-native/SKILL.md: sha256:fb83197d834142b89459d883c5029716387e73fb6441d32019f4f8ad3b8b3784
     .agents/skills/react-native/examples/gold-standard-card.tsx: sha256:8db2586244125d2d7f34928c9730f83c8792f79f8b1d06f44832cd120e0f9c63
@@ -87,6 +94,10 @@ dependencies:
     .agents/skills/react-native/scripts/validate.js: sha256:52d644fb0f42f5c10481dc112d6ce36ca80698ebb8c0a942bfeb41720e542139
     .agents/skills/react-native/test/intrinsic-elements.test.js: sha256:abd172b17daae6c2137b6bb1480930c3d7c4d1ee89560fda9975cee1d8b5b7b2
   content_hash: sha256:86346c29cfeda6cde36c242496fccb55334e5d5483ec651dac9eb13191076594
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: react-vite-dashboard
   host: github.com
@@ -98,12 +109,18 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/react-vite-dashboard
+  - .agents/skills/react-vite-dashboard/LICENSE
   - .agents/skills/react-vite-dashboard/README.md
   - .agents/skills/react-vite-dashboard/SKILL.md
   deployed_file_hashes:
+    .agents/skills/react-vite-dashboard/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/react-vite-dashboard/README.md: sha256:78ab5bdaf26ff573e2b6869c94f692f3cf13f4e5899d630b166bcaf73950f99b
     .agents/skills/react-vite-dashboard/SKILL.md: sha256:87b624265ad4509ce8a3d31e7394749bce088a44f92498bfb65f096afb98701b
   content_hash: sha256:822994ff85a3e0f70d8f57f8830d47c5fa5d4cd9425795329fcf651c6c9ba3d7
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: remotion
   host: github.com
@@ -115,6 +132,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/remotion
+  - .agents/skills/remotion/LICENSE
   - .agents/skills/remotion/README.md
   - .agents/skills/remotion/SKILL.md
   - .agents/skills/remotion/examples/WalkthroughComposition.tsx
@@ -123,6 +141,7 @@ dependencies:
   - .agents/skills/remotion/resources/screen-slide-template.tsx
   - .agents/skills/remotion/scripts/download-stitch-asset.sh
   deployed_file_hashes:
+    .agents/skills/remotion/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/remotion/README.md: sha256:f1dff1065dbb3450939dd4e2daea77013723f4e6e0e11cdbff69c195e4359816
     .agents/skills/remotion/SKILL.md: sha256:7147fc5a627081fceb7b6ab6191426643747e738bb857587de1d3c1b6eecd755
     .agents/skills/remotion/examples/WalkthroughComposition.tsx: sha256:e541d0910aa0ba259b025294c5438872f82a24d7bb78ea8cded99a164cb119a9
@@ -131,6 +150,10 @@ dependencies:
     .agents/skills/remotion/resources/screen-slide-template.tsx: sha256:ca2aee6787883aa45fdf7eeb5d97741b76df9f016bbe64d2f8555a894181c458
     .agents/skills/remotion/scripts/download-stitch-asset.sh: sha256:8e15f8c30f24fbcb075efbc1b17260911de033d34160d91a7481afe0d8808f29
   content_hash: sha256:0bddc93f02ba27f48083f63acee4e6d8ce47225741a6013b540f9ddf1c91c289
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: shadcn-ui
   host: github.com
@@ -142,6 +165,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/shadcn-ui
+  - .agents/skills/shadcn-ui/LICENSE
   - .agents/skills/shadcn-ui/README.md
   - .agents/skills/shadcn-ui/SKILL.md
   - .agents/skills/shadcn-ui/examples/auth-layout.tsx
@@ -154,6 +178,7 @@ dependencies:
   - .agents/skills/shadcn-ui/scripts/verify-setup.sh
   - .agents/skills/shadcn-ui/tests/tailwind-v4.test.mjs
   deployed_file_hashes:
+    .agents/skills/shadcn-ui/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/shadcn-ui/README.md: sha256:62cf99495c24670b4868c2f027172793a727107fe9b468914903c9ce2dc23de7
     .agents/skills/shadcn-ui/SKILL.md: sha256:2ddfe599ac2ba631ca019f7b6e37ee5df9cd34f83fc016f6ea9d4ba5bbfa0304
     .agents/skills/shadcn-ui/examples/auth-layout.tsx: sha256:31781d165e2e5098c68eabc089bccb653400fd106712e212f4e94e343c687f46
@@ -166,6 +191,10 @@ dependencies:
     .agents/skills/shadcn-ui/scripts/verify-setup.sh: sha256:fab5c36d2602c37ad8b2456051d95b2ca2e893ca9bb416139b7aac37ad006960
     .agents/skills/shadcn-ui/tests/tailwind-v4.test.mjs: sha256:b05f53df21a0d84b086753c79e6bb70311a1c7af05553cec79b63c03f98145ef
   content_hash: sha256:bd3e9997adeaefafeeb1ba4316c1a46ef436546ac0c6522770de3b14117acbb8
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch::code-to-design
   host: github.com
@@ -177,10 +206,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/code-to-design
+  - .agents/skills/code-to-design/LICENSE
   - .agents/skills/code-to-design/SKILL.md
   deployed_file_hashes:
+    .agents/skills/code-to-design/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/code-to-design/SKILL.md: sha256:1daafb1d89d6e18574edc33818b992b7af59aaeb2960134dfc818ea0f53b2455
   content_hash: sha256:93dd6a629c448c03568879b46e0b7060deace8ab4087adea6929fad847f0788f
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch::extract-design-md
   host: github.com
@@ -192,6 +227,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/extract-design-md
+  - .agents/skills/extract-design-md/LICENSE
   - .agents/skills/extract-design-md/SKILL.md
   - .agents/skills/extract-design-md/examples/DESIGN.md
   - .agents/skills/extract-design-md/references/angular.md
@@ -200,6 +236,7 @@ dependencies:
   - .agents/skills/extract-design-md/references/svelte.md
   - .agents/skills/extract-design-md/references/vue.md
   deployed_file_hashes:
+    .agents/skills/extract-design-md/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/extract-design-md/SKILL.md: sha256:f9c32b30acd9fea3dba7306bf38e3a859f49c1f27bcf44f9cf16d3a60a730276
     .agents/skills/extract-design-md/examples/DESIGN.md: sha256:9a14478effd073d9fefc1f0e1084aab299078603d248406f1381462cd5a01c26
     .agents/skills/extract-design-md/references/angular.md: sha256:d43ea54ae1fb25d72f4d2ae28df73bf3c16b92d9da35a6638f5aa572ceeff8b3
@@ -208,6 +245,10 @@ dependencies:
     .agents/skills/extract-design-md/references/svelte.md: sha256:f17530d1f2274ef5a8764355c979c992fe5c64a88a03270b69f43099fc117b9b
     .agents/skills/extract-design-md/references/vue.md: sha256:df8f4d1e166e4cca4d01a60f28a1ecf35ce45787669a79008ea0cad1ec709f9f
   content_hash: sha256:d9ba60929923407707e4ed1556f2c72eb1d05adcefa5f70190731a47047c1be7
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch::extract-static-html
   host: github.com
@@ -219,6 +260,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/extract-static-html
+  - .agents/skills/extract-static-html/LICENSE
   - .agents/skills/extract-static-html/SKILL.md
   - .agents/skills/extract-static-html/scripts/extract_inline_html.ts
   - .agents/skills/extract-static-html/scripts/html_serialize.ts
@@ -226,6 +268,7 @@ dependencies:
   - .agents/skills/extract-static-html/scripts/snapshot.ts
   - .agents/skills/extract-static-html/tests/html-serialize.test.mjs
   deployed_file_hashes:
+    .agents/skills/extract-static-html/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/extract-static-html/SKILL.md: sha256:87ebabb29c37f903541bb6c32ee5f2c84e322d140d6b83bb3a0872943ebc1356
     .agents/skills/extract-static-html/scripts/extract_inline_html.ts: sha256:18d78dfb0a6de8d9e1f3ea11f96c967f3a33ef71504db843afa0183ab8bc6f00
     .agents/skills/extract-static-html/scripts/html_serialize.ts: sha256:9a214760f94b0dbdfee62307e51ee539efd0f46d4979942743857a68d57ade9d
@@ -233,6 +276,10 @@ dependencies:
     .agents/skills/extract-static-html/scripts/snapshot.ts: sha256:777e783cc1805a9b3511efb3268ed2e8eb8d000a22f843e00fa7bd3d8323bc40
     .agents/skills/extract-static-html/tests/html-serialize.test.mjs: sha256:0f6f36b2d0f5af3e9d2daacce561095d6cde23224b9599c68f91dd8d0fc54085
   content_hash: sha256:35686c0c351defed260c905814ebcdeb4d3d3fe43960eb1aabc2173b35d487e5
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch::generate-design
   host: github.com
@@ -244,16 +291,22 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/generate-design
+  - .agents/skills/generate-design/LICENSE
   - .agents/skills/generate-design/SKILL.md
   - .agents/skills/generate-design/examples/enhanced-prompt.md
   - .agents/skills/generate-design/references/design-mappings.md
   - .agents/skills/generate-design/references/prompt-keywords.md
   deployed_file_hashes:
+    .agents/skills/generate-design/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/generate-design/SKILL.md: sha256:d03d2de3a0cefbde2ca7b8cdc2c96e8164a8b9400fe3a9b97a3aa6ce37ee638d
     .agents/skills/generate-design/examples/enhanced-prompt.md: sha256:8ca345151e70d6067bd460fc63fcbd455d60cc87f066e7c70160e3f277f857f5
     .agents/skills/generate-design/references/design-mappings.md: sha256:add62a31b8507d7ce22f345f0104725962f0c62a484d4ff975821cefb28ad10b
     .agents/skills/generate-design/references/prompt-keywords.md: sha256:8ca5c0cf251a6801d0bdccf5cf59271be172f7c2fd83b298c54d9b3ceb498fdf
   content_hash: sha256:e0fb476358ad27552b37e5b17de6865da049c98f72fdb1bd948962c9ec697aea
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch::manage-design-system
   host: github.com
@@ -265,14 +318,20 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/manage-design-system
+  - .agents/skills/manage-design-system/LICENSE
   - .agents/skills/manage-design-system/SKILL.md
   - .agents/skills/manage-design-system/examples/metadata.json
   - .agents/skills/manage-design-system/reference/tool-schema.md
   deployed_file_hashes:
+    .agents/skills/manage-design-system/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/manage-design-system/SKILL.md: sha256:5ce0b8adb5261e8a926fc0942d679cda0421ac29e8159a6ee38e5d940bc9658e
     .agents/skills/manage-design-system/examples/metadata.json: sha256:4d93c7d897caa26a3b0f26e7b0312017555b2d8beb997c4edd1a3f6e478e8c90
     .agents/skills/manage-design-system/reference/tool-schema.md: sha256:b0d4f0d80127c3f576ddb3412543e7f99dcd08c3e88c9712987c3c7359c613f0
   content_hash: sha256:385bf1467dcb76a0ed311a1c12fa96116c369cb1b461cf70ba17626fcc08bf61
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch::upload-to-stitch
   host: github.com
@@ -284,12 +343,18 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/upload-to-stitch
+  - .agents/skills/upload-to-stitch/LICENSE
   - .agents/skills/upload-to-stitch/SKILL.md
   - .agents/skills/upload-to-stitch/scripts/upload_to_stitch.py
   deployed_file_hashes:
+    .agents/skills/upload-to-stitch/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/upload-to-stitch/SKILL.md: sha256:e8ddf11677a916e6a4ccf608fafcf0f2a03d548677763c0ca7de6671799c0f99
     .agents/skills/upload-to-stitch/scripts/upload_to_stitch.py: sha256:8a1313edc967b0edf37074184f43252ccccbf9353f02a7f51f9e8950f96a086a
   content_hash: sha256:babde52aa88281514816afbfb3e6d2def6e68e239857c7d70ac18c9e53081259
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: design-md
   host: github.com
@@ -301,14 +366,20 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/design-md
+  - .agents/skills/design-md/LICENSE
   - .agents/skills/design-md/README.md
   - .agents/skills/design-md/SKILL.md
   - .agents/skills/design-md/examples/DESIGN.md
   deployed_file_hashes:
+    .agents/skills/design-md/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/design-md/README.md: sha256:d8f3d639cf202f82e4f916600be16d3bf22d6ffc55c228d15cb93662612dc4e9
     .agents/skills/design-md/SKILL.md: sha256:eb15f44646528f3a087ce023329ae699c1b6e803662af68338e1eb1c0406b59b
     .agents/skills/design-md/examples/DESIGN.md: sha256:e856ef5f910f564f3b25a20720e9c74a0691e407e5d0bd8e0abf97b2b7225a24
   content_hash: sha256:ca96f4d278608c598194b60d0240a4664a71a6f7b7e2a7864a4e41c5d254a1ed
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: enhance-prompt
   host: github.com
@@ -320,14 +391,20 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/enhance-prompt
+  - .agents/skills/enhance-prompt/LICENSE
   - .agents/skills/enhance-prompt/README.md
   - .agents/skills/enhance-prompt/SKILL.md
   - .agents/skills/enhance-prompt/references/KEYWORDS.md
   deployed_file_hashes:
+    .agents/skills/enhance-prompt/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/enhance-prompt/README.md: sha256:91a27571c98c9d5a36f97e2f737ab781a76630534dcb5e33b2d970a3e6b5e6b6
     .agents/skills/enhance-prompt/SKILL.md: sha256:ccb200c798072438b642b1fa6a5c515563159e2fab3d56e813d76d8afa9a7ce6
     .agents/skills/enhance-prompt/references/KEYWORDS.md: sha256:b837324b0a51bed4521f2b55c860a4dd729a45e597fe569bc576dba95dd3bbb8
   content_hash: sha256:b41fc411955de472392ebdd377e80d5c0858af3de3e426bb7f7ee681899f13be
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: site-md
   host: github.com
@@ -339,10 +416,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/site-md
+  - .agents/skills/site-md/LICENSE
   - .agents/skills/site-md/SKILL.md
   deployed_file_hashes:
+    .agents/skills/site-md/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/site-md/SKILL.md: sha256:679a0020ea2fbfdc4c4db84c32936eaea203263ebccb4d217eff1cf418d3de60
   content_hash: sha256:d2d12027970f26a151e52ce47120c1c25996e81afa879829a7deece73530793c
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: stitch-loop
   host: github.com
@@ -354,6 +437,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/stitch-loop
+  - .agents/skills/stitch-loop/LICENSE
   - .agents/skills/stitch-loop/README.md
   - .agents/skills/stitch-loop/SKILL.md
   - .agents/skills/stitch-loop/examples/SITE.md
@@ -361,6 +445,7 @@ dependencies:
   - .agents/skills/stitch-loop/resources/baton-schema.md
   - .agents/skills/stitch-loop/resources/site-template.md
   deployed_file_hashes:
+    .agents/skills/stitch-loop/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/stitch-loop/README.md: sha256:8c12fc4f42a7f867aeb64e28cf7f15b8e803fafb1c52751047eb0c1668a215ab
     .agents/skills/stitch-loop/SKILL.md: sha256:05f39ecf81b0664872e6f3d6be01c53cf8c1f8b9ef14c741fe01d1ac424ce634
     .agents/skills/stitch-loop/examples/SITE.md: sha256:93961111838eecae82ddc4a3db7e86381a7c430b8ea4ac495b73d03f7804808e
@@ -368,6 +453,10 @@ dependencies:
     .agents/skills/stitch-loop/resources/baton-schema.md: sha256:14f8aa79f9236e960418b234e35e2e96458db04e348801174b50b52003564f1e
     .agents/skills/stitch-loop/resources/site-template.md: sha256:0891648f83e9d098960baed9ed16f1ca33568e0765fce571bf6c771c278ce678
   content_hash: sha256:f6bb8f2d6326f38b189f5aff529b9950e64ea7ece4fc1f0992a9001fe279dc91
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: google-labs-code/stitch-skills
   name: taste-design
   host: github.com
@@ -379,12 +468,18 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/taste-design
+  - .agents/skills/taste-design/LICENSE
   - .agents/skills/taste-design/SKILL.md
   - .agents/skills/taste-design/resources/DESIGN.md
   deployed_file_hashes:
+    .agents/skills/taste-design/LICENSE: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
     .agents/skills/taste-design/SKILL.md: sha256:0defa03017d146592053a86dc5c004fb4f4ea0df97771aaa813ebaab3bf6f339
     .agents/skills/taste-design/resources/DESIGN.md: sha256:d6bd72a44725e0d8fe40642559863c4c2eae5e4a6bd3b5f204d1cc0c7c5482fa
   content_hash: sha256:f45d601d8c6a069b4942fda9270ed25cb34f57daca031cb61b73465e6fbbb05a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - repo_url: laravel/go
   name: auth-and-authorization
   host: github.com
@@ -396,10 +491,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/auth-and-authorization
+  - .agents/skills/auth-and-authorization/LICENSE.md
   - .agents/skills/auth-and-authorization/SKILL.md
   deployed_file_hashes:
+    .agents/skills/auth-and-authorization/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/auth-and-authorization/SKILL.md: sha256:a656f038c84a2802f1d9ef994dc1dae6545841836bfcfcdb545f4826a6cc8471
   content_hash: sha256:d39ce60bcc2fa5d4f2564f54d02510365aefc323e71250e4d5ab8fb757f6d752
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - repo_url: laravel/go
   name: database-and-models
   host: github.com
@@ -411,10 +512,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/database-and-models
+  - .agents/skills/database-and-models/LICENSE.md
   - .agents/skills/database-and-models/SKILL.md
   deployed_file_hashes:
+    .agents/skills/database-and-models/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/database-and-models/SKILL.md: sha256:6a20d56ccf5d99c140ec2d2e73da6fe8a65457fc4610b31a1a05fb7f8a1dabf1
   content_hash: sha256:490f05b166ceb7c9629c6440dee6e709f24218be892d9def8f31a9aeb7be9000
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - repo_url: laravel/go
   name: inertia-frontend
   host: github.com
@@ -426,10 +533,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/inertia-frontend
+  - .agents/skills/inertia-frontend/LICENSE.md
   - .agents/skills/inertia-frontend/SKILL.md
   deployed_file_hashes:
+    .agents/skills/inertia-frontend/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/inertia-frontend/SKILL.md: sha256:ddee4173e83e863c41f162a0605b1ddd784a8cb0222b9cc94f3c862d763a5a8d
   content_hash: sha256:5c64b9f4e30bc77af4794ce6a6ff3e2c9792a2b4dfde5e0fe56559b884ef233f
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - repo_url: laravel/go
   name: queues-and-workflows
   host: github.com
@@ -441,10 +554,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/queues-and-workflows
+  - .agents/skills/queues-and-workflows/LICENSE.md
   - .agents/skills/queues-and-workflows/SKILL.md
   deployed_file_hashes:
+    .agents/skills/queues-and-workflows/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/queues-and-workflows/SKILL.md: sha256:7713aea7942853ca0ef55425a718ad3d06bc861a2fc6f0a9ac9bb8bd6e8383b9
   content_hash: sha256:5e37fc790464faab0108c639b490041b5162a4d187440b908ccc3c1ee0e4b3ff
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - repo_url: laravel/go
   name: testing-laravel-go-apps
   host: github.com
@@ -456,10 +575,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/testing-laravel-go-apps
+  - .agents/skills/testing-laravel-go-apps/LICENSE.md
   - .agents/skills/testing-laravel-go-apps/SKILL.md
   deployed_file_hashes:
+    .agents/skills/testing-laravel-go-apps/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/testing-laravel-go-apps/SKILL.md: sha256:ff3c8baae0094dd068a734ea9438d2f35e64787a4529b25ee391fa5ece5d88ad
   content_hash: sha256:395134a27b8a23e3f2cc22f2ece0322c44abae3785ed81cb3764fa325fde7675
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - repo_url: laravel/go
   name: upgrading-laravel-go
   host: github.com
@@ -471,10 +596,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/upgrading-laravel-go
+  - .agents/skills/upgrading-laravel-go/LICENSE.md
   - .agents/skills/upgrading-laravel-go/SKILL.md
   deployed_file_hashes:
+    .agents/skills/upgrading-laravel-go/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/upgrading-laravel-go/SKILL.md: sha256:1a83da421f57421d9efcf9ba2c6b213483d6857926f49d285b59e3ca07053f1e
   content_hash: sha256:de001c041b48f4c610be9e672a7a81adedda0322324cc10c94a27f203cc08c46
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - repo_url: laravel/go
   name: validation-and-input
   host: github.com
@@ -486,10 +617,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/validation-and-input
+  - .agents/skills/validation-and-input/LICENSE.md
   - .agents/skills/validation-and-input/SKILL.md
   deployed_file_hashes:
+    .agents/skills/validation-and-input/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/validation-and-input/SKILL.md: sha256:445ac108392ea9eb53c5132227795a01e9cc27519099bc44fac6afc32194731f
   content_hash: sha256:03256a81b087309869dec97e855a44f087dff2fd0ed5da133ca8c36837818f29
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - repo_url: laravel/go
   name: writing-laravel-go-apps
   host: github.com
@@ -501,12 +638,18 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/writing-laravel-go-apps
+  - .agents/skills/writing-laravel-go-apps/LICENSE.md
   - .agents/skills/writing-laravel-go-apps/SKILL.md
   - .agents/skills/writing-laravel-go-apps/scripts/docs-path.sh
   deployed_file_hashes:
+    .agents/skills/writing-laravel-go-apps/LICENSE.md: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
     .agents/skills/writing-laravel-go-apps/SKILL.md: sha256:96cef7dd3bd5b5d4a1ce030f333e0e5b756859581c397abff110dde9093c459c
     .agents/skills/writing-laravel-go-apps/scripts/docs-path.sh: sha256:a74cd083eb0b8642483b65808d10274b8dcabb80c0d7da5cbf645de2a3df0003
   content_hash: sha256:c8dda83f2310ddcc48d1366b831040ae391fbcfbc767046757048ce475caf557
+  carried_licenses:
+  - path: LICENSE.md
+    source: LICENSE.md
+    hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 deployments:
 - kind: project-relative
   target: codex
@@ -517,6 +660,15 @@ deployments:
   - laravel/go/.agents/skills/auth-and-authorization
   active_owner: laravel/go/.agents/skills/auth-and-authorization
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/auth-and-authorization/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/auth-and-authorization
+  active_owner: laravel/go/.agents/skills/auth-and-authorization
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - kind: project-relative
   target: codex
   value: .agents/skills/auth-and-authorization/SKILL.md
@@ -555,6 +707,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/code-to-design/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-design/skills/code-to-design
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/code-to-design
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/code-to-design/SKILL.md
   runtime: null
   scope: project
@@ -573,6 +734,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/database-and-models/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/database-and-models
+  active_owner: laravel/go/.agents/skills/database-and-models
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
+- kind: project-relative
+  target: codex
   value: .agents/skills/database-and-models/SKILL.md
   runtime: null
   scope: project
@@ -589,6 +759,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-utilities/skills/design-md
   active_owner: google-labs-code/stitch-skills/plugins/stitch-utilities/skills/design-md
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/design-md/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-utilities/skills/design-md
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-utilities/skills/design-md
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/design-md/README.md
@@ -627,6 +806,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/enhance-prompt/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-utilities/skills/enhance-prompt
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-utilities/skills/enhance-prompt
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/enhance-prompt/README.md
   runtime: null
   scope: project
@@ -661,6 +849,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-design/skills/extract-design-md
   active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/extract-design-md
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/extract-design-md/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-design/skills/extract-design-md
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/extract-design-md
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/extract-design-md/SKILL.md
@@ -735,6 +932,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/extract-static-html/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-design/skills/extract-static-html
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/extract-static-html
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/extract-static-html/SKILL.md
   runtime: null
   scope: project
@@ -798,6 +1004,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/generate-design/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-design/skills/generate-design
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/generate-design
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/generate-design/SKILL.md
   runtime: null
   scope: project
@@ -843,6 +1058,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/inertia-frontend/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/inertia-frontend
+  active_owner: laravel/go/.agents/skills/inertia-frontend
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
+- kind: project-relative
+  target: codex
   value: .agents/skills/inertia-frontend/SKILL.md
   runtime: null
   scope: project
@@ -859,6 +1083,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-design/skills/manage-design-system
   active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/manage-design-system
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/manage-design-system/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-design/skills/manage-design-system
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/manage-design-system
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/manage-design-system/SKILL.md
@@ -897,6 +1130,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/queues-and-workflows/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/queues-and-workflows
+  active_owner: laravel/go/.agents/skills/queues-and-workflows
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
+- kind: project-relative
+  target: codex
   value: .agents/skills/queues-and-workflows/SKILL.md
   runtime: null
   scope: project
@@ -913,6 +1155,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-build/skills/react-components
   active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/react-components
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/react-components/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-build/skills/react-components
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/react-components
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/react-components/README.md
@@ -1032,6 +1283,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/react-native/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-build/skills/react-native
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/react-native
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/react-native/README.md
   runtime: null
   scope: project
@@ -1131,6 +1391,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/react-vite-dashboard/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-build/skills/react-vite-dashboard
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/react-vite-dashboard
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/react-vite-dashboard/README.md
   runtime: null
   scope: project
@@ -1156,6 +1425,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-build/skills/remotion
   active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/remotion
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/remotion/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-build/skills/remotion
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/remotion
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/remotion/README.md
@@ -1228,6 +1506,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-build/skills/shadcn-ui
   active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/shadcn-ui
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/shadcn-ui/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-build/skills/shadcn-ui
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-build/skills/shadcn-ui
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/shadcn-ui/README.md
@@ -1338,6 +1625,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/site-md/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-utilities/skills/site-md
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-utilities/skills/site-md
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/site-md/SKILL.md
   runtime: null
   scope: project
@@ -1354,6 +1650,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-utilities/skills/stitch-loop
   active_owner: google-labs-code/stitch-skills/plugins/stitch-utilities/skills/stitch-loop
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stitch-loop/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-utilities/skills/stitch-loop
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-utilities/skills/stitch-loop
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/stitch-loop/README.md
@@ -1419,6 +1724,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/taste-design/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-utilities/skills/taste-design
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-utilities/skills/taste-design
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
+- kind: project-relative
+  target: codex
   value: .agents/skills/taste-design/SKILL.md
   runtime: null
   scope: project
@@ -1446,6 +1760,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/testing-laravel-go-apps/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/testing-laravel-go-apps
+  active_owner: laravel/go/.agents/skills/testing-laravel-go-apps
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
+- kind: project-relative
+  target: codex
   value: .agents/skills/testing-laravel-go-apps/SKILL.md
   runtime: null
   scope: project
@@ -1464,6 +1787,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/upgrading-laravel-go/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/upgrading-laravel-go
+  active_owner: laravel/go/.agents/skills/upgrading-laravel-go
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
+- kind: project-relative
+  target: codex
   value: .agents/skills/upgrading-laravel-go/SKILL.md
   runtime: null
   scope: project
@@ -1480,6 +1812,15 @@ deployments:
   - google-labs-code/stitch-skills/plugins/stitch-design/skills/upload-to-stitch
   active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/upload-to-stitch
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/upload-to-stitch/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - google-labs-code/stitch-skills/plugins/stitch-design/skills/upload-to-stitch
+  active_owner: google-labs-code/stitch-skills/plugins/stitch-design/skills/upload-to-stitch
+  content_hash: sha256:b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42
 - kind: project-relative
   target: codex
   value: .agents/skills/upload-to-stitch/SKILL.md
@@ -1509,6 +1850,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/validation-and-input/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/validation-and-input
+  active_owner: laravel/go/.agents/skills/validation-and-input
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
+- kind: project-relative
+  target: codex
   value: .agents/skills/validation-and-input/SKILL.md
   runtime: null
   scope: project
@@ -1525,6 +1875,15 @@ deployments:
   - laravel/go/.agents/skills/writing-laravel-go-apps
   active_owner: laravel/go/.agents/skills/writing-laravel-go-apps
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-laravel-go-apps/LICENSE.md
+  runtime: null
+  scope: project
+  owners:
+  - laravel/go/.agents/skills/writing-laravel-go-apps
+  active_owner: laravel/go/.agents/skills/writing-laravel-go-apps
+  content_hash: sha256:281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4
 - kind: project-relative
   target: codex
   value: .agents/skills/writing-laravel-go-apps/SKILL.md
