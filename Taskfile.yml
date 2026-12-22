@@ -277,6 +277,49 @@ tasks:
     cmds:
       - git submodule add --name "$PROJECT_NAME" "https://github.com/baldaworks/$PROJECT_NAME.git" "projects/$PROJECT_NAME"
 
+  worktree:smoke:
+    desc: Exercise worktree tasks in an isolated local repository
+    cmds:
+      - |
+        set -eu
+        root=$(mktemp -d)
+        trap 'rm -rf "$root"' EXIT
+        export HOME="$root"
+        git init -q -b main "$root/balda"
+        cd "$root/balda"
+        printf 'version: "3"\ntasks:\n  probe:\n    cmds:\n      - git branch --show-current\n' > Taskfile.yml
+        git add Taskfile.yml
+        git -c user.name=Test -c user.email=test@example.org commit -qm fixture
+        git remote add origin "$root/balda"
+        cd "{{.ROOT_DIR}}"
+        for work in probe codex/probe; do
+          expected=feature/probe
+          if [ "$work" = codex/probe ]; then expected=codex/probe; fi
+          task --silent worktree:add PROJECTS_DIR="$root" PROJECT=balda WORK="$work"
+          task --silent worktree:run PROJECTS_DIR="$root" PROJECT=balda WORK="$work" TARGET=probe | grep -Fx "$expected"
+          tree=$(task --silent worktree:git PROJECTS_DIR="$root" PROJECT=balda WORK="$work" -- rev-parse --show-toplevel)
+          touch "$tree/dirty"
+          if task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK="$work" 2>/dev/null; then exit 1; fi
+          rm "$tree/dirty"
+          task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK="$work"
+          test ! -e "$tree"
+        done
+
+  worktree:list:
+    desc: List a standalone project's registered worktrees and branches
+    requires:
+      vars:
+        - name: PROJECT
+          enum: *projects
+    env:
+      WT_REPO: &worktree_repo '{{.PROJECTS_DIR}}/{{.PROJECT}}'
+    preconditions:
+      - &clone_exists
+        sh: test -e "$WT_REPO/.git"
+        msg: Standalone project clone missing.
+    cmds:
+      - git -C "$WT_REPO" worktree list
+
   worktree:add:
     desc: Create a project worktree from fresh main or the meta pin
     requires: &worktree_inputs
@@ -285,23 +328,52 @@ tasks:
           enum: *projects
         - WORK
     env: &worktree_env
-      WT_PROJECTS_DIR: '{{.PROJECTS_DIR}}'
-      WT_PROJECT: '{{.PROJECT}}'
-      WT_WORK: '{{.WORK | default ""}}'
-      WT_BASE: '{{.BASE | default "main"}}'
-      WT_TARGET: '{{.TARGET | default ""}}'
+      WT_REPO: *worktree_repo
+      WT_WORK: '{{.WORK}}'
+      WT_BRANCH: '{{if hasPrefix "codex/" .WORK}}{{.WORK}}{{else}}feature/{{.WORK}}{{end}}'
+      WT_TREE: '{{if hasPrefix "codex/" .WORK}}{{.HOME}}/.codex/worktrees/{{trimPrefix "codex/" .WORK}}{{else}}{{.PROJECTS_DIR}}/.worktrees/{{.WORK}}{{end}}/{{.PROJECT}}'
+    preconditions:
+      - *clone_exists
+      - &valid_work
+        sh: |
+          case "${WT_WORK#codex/}" in
+            ''|[!a-zA-Z0-9]*|*[!a-zA-Z0-9._-]*) exit 1 ;;
+          esac
+        msg: WORK must be a single name starting with a letter or digit, optionally prefixed with codex/.
     cmds:
-      - sh scripts/worktree.sh add
+      - |
+        set -eu
+        case {{.BASE | default "main" | shellQuote}} in
+          main)
+            git -C "$WT_REPO" fetch origin refs/heads/main
+            revision=$(git -C "$WT_REPO" rev-parse FETCH_HEAD)
+            ;;
+          pin)
+            revision=$(git rev-parse "HEAD:projects/{{.PROJECT}}")
+            if ! git -C "$WT_REPO" cat-file -e "$revision^{commit}" 2>/dev/null; then
+              git -C "$WT_REPO" fetch origin "$revision"
+            fi
+            ;;
+          *) echo "BASE must be main or pin." >&2; exit 1 ;;
+        esac
+        git -C "$WT_REPO" worktree add -b "$WT_BRANCH" "$WT_TREE" "$revision"
 
-  worktree:list:
-    desc: List a standalone project's registered worktrees and branches
-    requires:
-      vars:
-        - name: PROJECT
-          enum: *projects
+  worktree:remove:
+    desc: Remove a clean project worktree and retain its branch
+    requires: *worktree_inputs
     env: *worktree_env
+    preconditions: &existing_tree
+      - *clone_exists
+      - *valid_work
+      - sh: |
+          set -eu
+          test -f "$WT_TREE/.git"
+          owner=$(git -C "$WT_REPO" rev-parse --path-format=absolute --git-common-dir)
+          actual=$(git -C "$WT_TREE" rev-parse --path-format=absolute --git-common-dir)
+          test "$actual" = "$owner"
+        msg: Missing worktree or incorrect project.
     cmds:
-      - sh scripts/worktree.sh list
+      - git -C "$WT_REPO" worktree remove "$WT_TREE"
 
   worktree:run:
     desc: Run a project task inside the selected worktree
@@ -312,26 +384,33 @@ tasks:
         - WORK
         - TARGET
     env: *worktree_env
+    preconditions: *existing_tree
     cmds:
-      - sh scripts/worktree.sh run
-
-  worktree:remove:
-    desc: Remove a clean project worktree and retain its branch
-    requires: *worktree_inputs
-    env: *worktree_env
-    cmds:
-      - sh scripts/worktree.sh remove
+      - |
+        set -eu
+        cd "$WT_TREE"
+        target={{.TARGET | shellQuote}}
+        case "$target" in ''|-*) echo "Invalid task name." >&2; exit 1 ;; esac
+        for file in Taskfile.yml Taskfile.yaml taskfile.yml taskfile.yaml Taskfile.dist.yml Taskfile.dist.yaml taskfile.dist.yml taskfile.dist.yaml; do
+          if [ -f "$file" ]; then
+            exec task --taskfile "./$file" "$target"
+          fi
+        done
+        echo "No project Taskfile at $WT_TREE" >&2
+        exit 1
 
   worktree:beads:
     desc: Run Beads in a project worktree (pass bd arguments after --)
     requires: *worktree_inputs
     env: *worktree_env
+    preconditions: *existing_tree
     cmds:
-      - sh scripts/worktree.sh beads {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
+      - cd "$WT_TREE" && bd {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
 
   worktree:git:
     desc: Run Git in the selected project worktree (pass arguments after --)
     requires: *worktree_inputs
     env: *worktree_env
+    preconditions: *existing_tree
     cmds:
-      - sh scripts/worktree.sh git {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
+      - git -C "$WT_TREE" {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
