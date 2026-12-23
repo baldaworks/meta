@@ -52,6 +52,6 @@
 [submodule "svod"]
 	path = projects/svod
 	url = https://github.com/baldaworks/svod.git
-[submodule "balda-assistant"]
-	path = projects/balda-assistant
-	url = https://github.com/baldaworks/balda-assistant.git
+[submodule "assistant"]
+	path = projects/assistant
+	url = https://github.com/baldaworks/assistant.git

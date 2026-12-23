@@ -170,7 +170,7 @@ tasks:
     requires:
       vars:
         - name: PROJECT
-          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, backoffice-v2, balda, balda-assistant, boyan, callee, codex-acp, go-actorlayer, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime, svod]
+          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, assistant, backoffice-v2, balda, boyan, callee, codex-acp, go-actorlayer, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime, svod]
     env:
       SIBLING_DIR: '{{.PROJECTS_DIR}}/{{.PROJECT}}'
     cmds:
