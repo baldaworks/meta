@@ -113,6 +113,14 @@ tasks:
     cmds:
       - go run ./cmd/balda backoffice qa serve --listen 127.0.0.1:8096
 
+  assistant:run:
+    desc: Run a task from the pinned assistant project Taskfile
+    dir: projects/assistant
+    requires:
+      vars: [TARGET]
+    cmds:
+      - exec task --taskfile ./Taskfile.yml {{shellQuote .TARGET}}
+
   apm:install:
     desc: Install workspace skills locally or for the current user across manifest targets (GLOBAL=true)
     vars:
