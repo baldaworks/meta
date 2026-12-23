@@ -10,6 +10,7 @@ Each meta commit pins the workspace projects as Git submodules under `projects/`
 | [acpdump](https://github.com/baldaworks/acpdump) | Inspect ACP agent capabilities |
 | [acprun](https://github.com/baldaworks/acprun) | Discover and run agents from the ACP Registry |
 | [balda](https://github.com/baldaworks/balda) | Self-hosted engineering agent for team chat |
+| [balda-assistant](https://github.com/baldaworks/balda-assistant) | Deployment images, Helm chart and operations for Balda and Knowl |
 | [boyan](https://github.com/baldaworks/boyan) | Temporal memory for AI agents |
 | [callee](https://github.com/baldaworks/callee) | Run Markdown-defined agents and workflows over ACP |
 | [codex-acp](https://github.com/baldaworks/codex-acp) | Connect Codex to ACP clients |
