@@ -12,10 +12,10 @@ dependencies:
   - .agents/skills/balda-backoffice
   - .agents/skills/balda-backoffice/SKILL.md
   deployed_file_hashes:
-    .agents/skills/balda-backoffice/SKILL.md: sha256:59a0fbcc8a83e983a8b3be7d7b13a68a5919cf282dbde553daf5e7022ffde181
+    .agents/skills/balda-backoffice/SKILL.md: sha256:ee31a34fb2d7453915710389817ba396b499b2a0f6f0befc29d17475029b5c12
   source: local
   local_path: ./skills/balda-backoffice
-  content_hash: sha256:4154fe439ec6720884b3e2bb1e62577e7d42d0c56707bb39158dbc6df93bac84
+  content_hash: sha256:8d52e7de0cee34dafffd74c84bcc32a59427debfca64eeac597665151fda4233
 - repo_url: google-labs-code/stitch-skills
   name: stitch::react-components
   host: github.com
@@ -695,7 +695,7 @@ deployments:
   owners:
   - ./skills/balda-backoffice
   active_owner: ./skills/balda-backoffice
-  content_hash: sha256:59a0fbcc8a83e983a8b3be7d7b13a68a5919cf282dbde553daf5e7022ffde181
+  content_hash: sha256:ee31a34fb2d7453915710389817ba396b499b2a0f6f0befc29d17475029b5c12
 - kind: project-relative
   target: codex
   value: .agents/skills/code-to-design

@@ -24,6 +24,8 @@ Each meta commit pins the workspace projects as Git submodules under `projects/`
 | [runtime](https://github.com/baldaworks/runtime) | Reusable Go packages for building agent runtimes |
 | [svod](https://github.com/baldaworks/svod) | Edit Open Knowledge Format documents through MCP and Git |
 
+The standalone [Balda Backoffice](https://github.com/baldaworks/backoffice) is a Laravel Go application. Workspace tasks use its sibling checkout at `~/Projects/backoffice`. See the [Backoffice runbook](docs/runbooks/workspace.md#balda-backoffice-ui).
+
 ## Get started
 
 Clone `baldaworks/meta` with your Git client. With [Task](https://taskfile.dev/) v3.44 or later and the [APM CLI](https://microsoft.github.io/apm/) on your `PATH`, run the following from the checkout root to initialize the pinned projects, install the locked skills locally and list available operations.

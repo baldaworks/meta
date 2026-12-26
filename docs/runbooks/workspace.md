@@ -116,19 +116,24 @@ See the [APM documentation](https://microsoft.github.io/apm/) and the [Stitch sk
 
 ## Balda Backoffice UI
 
-Install the workspace skills with `task apm:install` and use `balda-backoffice` when designing, implementing or reviewing Backoffice changes. Look up the route and state in the [Balda Backoffice Stitch project](https://stitch.withgoogle.com/projects/4792710364374043045). Make design changes there first, then compare the implementation in the Balda worktree against those screens using Playwright. The import tasks are for explicitly requested baselines.
+Use the standalone [Backoffice](https://github.com/baldaworks/backoffice) checkout at `~/Projects/backoffice`. Install the workspace skills with `task apm:install` and use `balda-backoffice`. Check the route and state in [Stitch](https://stitch.withgoogle.com/projects/4792710364374043045) before implementing UI changes. The original `/qa/ui/` gallery predates the Laravel Go application. Its capture and import commands depend on a retired Core CLI.
 
-Use `task backoffice:preview` to browse the synthetic QA application. Run `task backoffice:stitch:capture` to capture the pinned Balda gallery locally with Playwright. The task starts its own loopback server and discovers routes from the gallery index.
+Run the browser suite with synthetic data, or open the built preview against a local Core instance. Replace `ui-review` with the worktree name.
 
-For an explicitly requested new baseline, `task backoffice:stitch:import` captures the gallery and creates screens in Stitch. To resume the most recent capture’s upload, use `task backoffice:stitch:upload`. Each capture has its own route list and upload journal under the ignored `.stitch/balda-backoffice/` directory.
+```sh
+task worktree:run PROJECT=backoffice WORK=ui-review TARGET=browser:test
+BALDA_CORE_URL=http://127.0.0.1:8095/api/core/v1 task backoffice:preview WORK=ui-review
+```
+
+For integration changes, use the [disposable Core fixture](https://github.com/baldaworks/backoffice#integration-browser-suite). The suite creates and deletes data.
 
 ### Release Backoffice on mf
 
-Run these tasks from the workspace root. Use the same `<work>` for the Balda, Backoffice v2, and assistant worktrees. The migration report lists each browser form and its Core operation. [Backoffice v2 parity](backoffice-v2-parity.md)
+Run these tasks from the workspace root. Use the same `<work>` for the Balda, Backoffice, and assistant worktrees. The migration report lists each browser form and its Core operation. [Backoffice parity](backoffice-parity.md)
 
 1. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:mf:core:preflight`. Record both deployed image digests, the running Core source revision, and the persistent executable SHA-256. For the legacy one-time installer, use the verified executable SHA-256 as `core_upgrade_adopt_sha256`.
-2. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:core:install:test`. Build Backoffice with `task worktree:run PROJECT=backoffice-v2 WORK=<work> TARGET=image`. Publish Core through `k8s:mf:core:publish-layer` with `BALDA_SOURCE_DIR`, `BALDA_COMMIT`, and a digest-pinned `BALDA_BASE_IMAGE`. Publish Backoffice through `k8s:mf:backoffice:publish` with `BACKOFFICE_REVISION`.
+2. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:core:install:test`. Build Backoffice with `task worktree:run PROJECT=backoffice WORK=<work> TARGET=image`. Publish Core through `k8s:mf:core:publish-layer` with `BALDA_SOURCE_DIR`, `BALDA_COMMIT`, and a digest-pinned `BALDA_BASE_IMAGE`. Publish Backoffice through `k8s:mf:backoffice:publish` with `BACKOFFICE_REVISION`.
 3. In `terragrunt/mf/balda/terragrunt.hcl`, pin the published Core image digest and source revision. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:mf:plan` and apply the reviewed plan with `TARGET=k8s:mf:apply`. Wait for Core readiness before changing the Backoffice image pin. Plan and apply the Backoffice pin separately.
-4. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:mf:versions:verify` with the two published source revisions and digests in `BALDA_REVISION`, `BALDA_IMAGE_DIGEST`, `BACKOFFICE_REVISION`, and `BACKOFFICE_IMAGE_DIGEST`. Run `TARGET=k8s:mf:backoffice:verify` and `task backoffice:v2:browser-smoke` for the HTTPS and authenticated Core checks.
+4. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:mf:versions:verify` with the two published source revisions and digests in `BALDA_REVISION`, `BALDA_IMAGE_DIGEST`, `BACKOFFICE_REVISION`, and `BACKOFFICE_IMAGE_DIGEST`. Run `TARGET=k8s:mf:backoffice:verify` and `task backoffice:browser-smoke` for the HTTPS and authenticated Core checks.
 
 For rollback, restore the recorded Backoffice image pin first if Core and Backoffice both need to roll back. Use the managed installer to apply the previous Core image digest and revision. It verifies the image binary, compares the persistent binary to the trusted hashes, and stores the displaced binary under `/state/backups/core-binaries/<sha256>`. If the installer reports an unknown SHA-256, inspect the override before attempting another rollout. Keep the existing database and its post-release writes during a binary rollback.

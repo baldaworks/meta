@@ -1,4 +1,4 @@
-# Backoffice v2 parity
+# Backoffice parity
 
 The Laravel browser routes in this report start at `/`. The versioned Core routes start at `/api/core/v1`. The source of the route and form IDs is the Balda production inventory in `internal/apps/backoffice/testdata`. The 66 form IDs have 72 production route registrations. Shared forms and protocol variants can have multiple registrations.
 
