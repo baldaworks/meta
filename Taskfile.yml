@@ -302,18 +302,19 @@ tasks:
         git -c user.name=Test -c user.email=test@example.org commit -qm fixture
         git remote add origin "$root/balda"
         cd "{{.ROOT_DIR}}"
-        for work in probe codex/probe; do
-          expected=feature/probe
-          if [ "$work" = codex/probe ]; then expected=codex/probe; fi
-          task --silent worktree:add PROJECTS_DIR="$root" PROJECT=balda WORK="$work"
-          task --silent worktree:run PROJECTS_DIR="$root" PROJECT=balda WORK="$work" TARGET=probe | grep -Fx "$expected"
-          tree=$(task --silent worktree:git PROJECTS_DIR="$root" PROJECT=balda WORK="$work" -- rev-parse --show-toplevel)
-          touch "$tree/dirty"
-          if task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK="$work" 2>/dev/null; then exit 1; fi
-          rm "$tree/dirty"
-          task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK="$work"
-          test ! -e "$tree"
-        done
+        if task --silent worktree:add PROJECTS_DIR="$root" PROJECT=balda WORK=codex/probe 2>/dev/null; then
+          echo "WORK must reject branch prefixes" >&2
+          exit 1
+        fi
+        task --silent worktree:add PROJECTS_DIR="$root" PROJECT=balda WORK=probe
+        task --silent worktree:run PROJECTS_DIR="$root" PROJECT=balda WORK=probe TARGET=probe | grep -Fx feature/probe
+        tree=$(task --silent worktree:git PROJECTS_DIR="$root" PROJECT=balda WORK=probe -- rev-parse --show-toplevel)
+        test "$tree" = "$root/.worktrees/probe/balda"
+        touch "$tree/dirty"
+        if task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK=probe 2>/dev/null; then exit 1; fi
+        rm "$tree/dirty"
+        task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK=probe
+        test ! -e "$tree"
 
   worktree:list:
     desc: List a standalone project's registered worktrees and branches
@@ -340,16 +341,16 @@ tasks:
     env: &worktree_env
       WT_REPO: *worktree_repo
       WT_WORK: '{{.WORK}}'
-      WT_BRANCH: '{{if hasPrefix "codex/" .WORK}}{{.WORK}}{{else}}feature/{{.WORK}}{{end}}'
-      WT_TREE: '{{if hasPrefix "codex/" .WORK}}{{.HOME}}/.codex/worktrees/{{trimPrefix "codex/" .WORK}}{{else}}{{.PROJECTS_DIR}}/.worktrees/{{.WORK}}{{end}}/{{.PROJECT}}'
+      WT_BRANCH: 'feature/{{.WORK}}'
+      WT_TREE: '{{.PROJECTS_DIR}}/.worktrees/{{.WORK}}/{{.PROJECT}}'
     preconditions:
       - *clone_exists
       - &valid_work
         sh: |
-          case "${WT_WORK#codex/}" in
+          case "$WT_WORK" in
             ''|[!a-zA-Z0-9]*|*[!a-zA-Z0-9._-]*) exit 1 ;;
           esac
-        msg: WORK must be a single name starting with a letter or digit, optionally prefixed with codex/.
+        msg: WORK must be a single name starting with a letter or digit, without a branch prefix.
     cmds:
       - |
         set -eu

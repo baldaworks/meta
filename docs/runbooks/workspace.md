@@ -68,7 +68,7 @@ Use the same `PROJECT` value throughout for the project you want to pin.
 
 Keep the meta checkout at its recorded pins. Create feature worktrees from the standalone clone at `~/Projects/<project>`. Pass `PROJECTS_DIR` on each command if your clones live elsewhere.
 
-The root Taskfile maps `WORK=chat-fix` to branch `feature/chat-fix` under `<PROJECTS_DIR>/.worktrees/chat-fix/<project>`. Use `WORK=codex/chat-fix` for branch `codex/chat-fix` under `~/.codex/worktrees/chat-fix/<project>`. Pass the same `WORK` value to every command for that checkout.
+Pass a single name such as `WORK=chat-fix` to every command for that checkout. The root Taskfile creates branch `feature/chat-fix` under `<PROJECTS_DIR>/.worktrees/chat-fix/<project>`.
 
 ```sh
 task worktree:add PROJECT=balda WORK=chat-fix
