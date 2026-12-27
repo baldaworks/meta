@@ -50,9 +50,10 @@ async function main() {
             await page.goto(origin + (width === 1280 ? '/' : '/integrations'));
             await page.getByRole('heading', {name:'Sign in'}).waitFor();
             assert.equal(new URL(page.url()).pathname, '/login');
+            await page.getByRole('button', {name:'Sign in with passkey', exact:true}).waitFor();
             await page.getByLabel('Username').fill('smoke-' + randomUUID());
             await page.getByLabel('Password').fill(randomUUID());
-            await page.getByRole('button', {name:'Sign in'}).click();
+            await page.getByRole('button', {name:'Sign in', exact:true}).click();
             await page.getByRole('alert').filter({hasText:'Incorrect username or password.'}).waitFor();
             const cookies = await page.context().cookies();
             const session = cookies.find(cookie => cookie.name.endsWith('_session'));
