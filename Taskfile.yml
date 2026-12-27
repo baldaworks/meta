@@ -180,7 +180,7 @@ tasks:
     requires:
       vars:
         - name: PROJECT
-          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, assistant, backoffice, balda, boyan, callee, codex-acp, go-actorlayer, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime, svod]
+          enum: &projects [acpbench, acpboss, acpchat, acpdump, acprun, assistant, backoffice, balda, boyan, callee, codex-acp, go-actorlayer, go-adk-acpagent, hostplugin, knowl, mcpdump, prism, prism-callee, promptkitty, runtime, svod]
     env:
       SIBLING_DIR: '{{.PROJECTS_DIR}}/{{.PROJECT}}'
     cmds:
@@ -295,26 +295,28 @@ tasks:
         root=$(mktemp -d)
         trap 'rm -rf "$root"' EXIT
         export HOME="$root"
-        git init -q -b main "$root/balda"
-        cd "$root/balda"
-        printf 'version: "3"\ntasks:\n  probe:\n    cmds:\n      - git branch --show-current\n' > Taskfile.yml
-        git add Taskfile.yml
-        git -c user.name=Test -c user.email=test@example.org commit -qm fixture
-        git remote add origin "$root/balda"
-        cd "{{.ROOT_DIR}}"
-        if task --silent worktree:add PROJECTS_DIR="$root" PROJECT=balda WORK=codex/probe 2>/dev/null; then
-          echo "WORK must reject branch prefixes" >&2
-          exit 1
-        fi
-        task --silent worktree:add PROJECTS_DIR="$root" PROJECT=balda WORK=probe
-        task --silent worktree:run PROJECTS_DIR="$root" PROJECT=balda WORK=probe TARGET=probe | grep -Fx feature/probe
-        tree=$(task --silent worktree:git PROJECTS_DIR="$root" PROJECT=balda WORK=probe -- rev-parse --show-toplevel)
-        test "$tree" = "$root/.worktrees/probe/balda"
-        touch "$tree/dirty"
-        if task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK=probe 2>/dev/null; then exit 1; fi
-        rm "$tree/dirty"
-        task --silent worktree:remove PROJECTS_DIR="$root" PROJECT=balda WORK=probe
-        test ! -e "$tree"
+        for project in balda go-adk-acpagent; do
+          git init -q -b main "$root/$project"
+          cd "$root/$project"
+          printf 'version: "3"\ntasks:\n  probe:\n    cmds:\n      - git branch --show-current\n' > Taskfile.yml
+          git add Taskfile.yml
+          git -c user.name=Test -c user.email=test@example.org commit -qm fixture
+          git remote add origin "$root/$project"
+          cd "{{.ROOT_DIR}}"
+          if task --silent worktree:add PROJECTS_DIR="$root" PROJECT="$project" WORK=codex/probe 2>/dev/null; then
+            echo "WORK must reject branch prefixes" >&2
+            exit 1
+          fi
+          task --silent worktree:add PROJECTS_DIR="$root" PROJECT="$project" WORK=probe
+          task --silent worktree:run PROJECTS_DIR="$root" PROJECT="$project" WORK=probe TARGET=probe | grep -Fx feature/probe
+          tree=$(task --silent worktree:git PROJECTS_DIR="$root" PROJECT="$project" WORK=probe -- rev-parse --show-toplevel)
+          test "$tree" = "$root/.worktrees/probe/$project"
+          touch "$tree/dirty"
+          if task --silent worktree:remove PROJECTS_DIR="$root" PROJECT="$project" WORK=probe 2>/dev/null; then exit 1; fi
+          rm "$tree/dirty"
+          task --silent worktree:remove PROJECTS_DIR="$root" PROJECT="$project" WORK=probe
+          test ! -e "$tree"
+        done
 
   worktree:list:
     desc: List a standalone project's registered worktrees and branches
