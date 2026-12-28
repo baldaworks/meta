@@ -7,6 +7,7 @@ targets:
 dependencies:
   apm:
     - ./skills/balda-backoffice
+    - ./skills/balda-tests
     - laravel/go/.agents/skills/auth-and-authorization#6f005f8fb63e8beddbe2ee063b87bc764afaa156
     - laravel/go/.agents/skills/database-and-models#6f005f8fb63e8beddbe2ee063b87bc764afaa156
     - laravel/go/.agents/skills/inertia-frontend#6f005f8fb63e8beddbe2ee063b87bc764afaa156

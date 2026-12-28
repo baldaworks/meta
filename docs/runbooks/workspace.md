@@ -106,6 +106,10 @@ On first checkout, `task init` applies the recorded project pins and then runs `
 
 For skills available across projects, run `task apm:install GLOBAL=true`. This installs the packages for the current user in all targets listed in [apm.yml](../../apm.yml), currently Codex and OpenCode. Rerun it after a manifest update if you use the global installation.
 
+Use `$balda-tests` for Go tests in Balda Core. The [skill](../../skills/balda-tests/SKILL.md)
+covers suite selection, isolated database fixtures and focused test runs.
+To check local skill sources against the installed copies, run `task apm:check-local`.
+
 ### Add or update a skill
 
 1. Edit `dependencies.apm` in `apm.yml`. For a local skill, add its directory, for example `./skills/balda-backoffice`. For an upstream skill, use its repository path and commit SHA, following the existing Stitch entries. To upgrade one, change its pinned SHA.

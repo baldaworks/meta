@@ -150,6 +150,17 @@ tasks:
         apm install --frozen
         {{end}}
 
+  apm:check-local:
+    desc: Validate local skills with Codex skill-creator and compare their installed copies
+    cmds:
+      - |
+        set -eu
+        validator="${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py"
+        for skill in skills/*/SKILL.md; do
+          python3 "$validator" "$(dirname "$skill")"
+          cmp "$skill" ".agents/$skill"
+        done
+
   apm:lock:
     desc: Install project skills and refresh the APM lockfile after manifest changes
     cmds:
