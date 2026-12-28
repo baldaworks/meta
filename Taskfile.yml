@@ -423,6 +423,29 @@ tasks:
         echo "No project Taskfile at $WT_TREE" >&2
         exit 1
 
+  qa:release-image:
+    desc: Build and smoke-test the committed Core or Backoffice Linux image without local files
+    requires:
+      vars:
+        - name: PROJECT
+          enum: [balda, backoffice]
+        - WORK
+    env: *worktree_env
+    preconditions: *existing_tree
+    cmds:
+      - |
+        set -eu
+        cd "$WT_TREE"
+        revision=$(git rev-parse HEAD)
+        image="{{.PROJECT}}:qa-$revision"
+        file=Dockerfile
+        if [ "{{.PROJECT}}" = balda ]; then file=Dockerfile.release; fi
+        archive=$(mktemp)
+        trap 'rm -f "$archive"' EXIT
+        git archive "$revision" > "$archive"
+        docker build -f "$file" --label "org.opencontainers.image.revision=$revision" --build-arg "COMMIT=$revision" -t "$image" - < "$archive"
+        docker run --rm --network=none "$image" --help
+
   worktree:beads:
     desc: Run Beads in a project worktree (pass bd arguments after --)
     requires: *worktree_inputs

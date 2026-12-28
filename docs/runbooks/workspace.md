@@ -135,6 +135,8 @@ For integration changes, use the [disposable Core fixture](https://github.com/ba
 
 Run these tasks from the workspace root. Use the same `<work>` for the Balda, Backoffice, and assistant worktrees. The migration report lists each browser form and its Core operation. [Backoffice parity](backoffice-parity.md)
 
+For a local packaging check, run `task qa:release-image PROJECT=balda WORK=<work>` and `task qa:release-image PROJECT=backoffice WORK=<work>`. Each builds the selected worktree’s committed HEAD from a Git archive and runs the image with networking disabled and `--help`. This leaves a local `<project>:qa-<revision>` image without publishing it.
+
 1. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:mf:core:preflight`. Record both deployed image digests, the running Core source revision, and the persistent executable SHA-256. For the legacy one-time installer, use the verified executable SHA-256 as `core_upgrade_adopt_sha256`.
 2. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:core:install:test`. Build Backoffice with `task worktree:run PROJECT=backoffice WORK=<work> TARGET=image`. Publish Core through `k8s:mf:core:publish-layer` with `BALDA_SOURCE_DIR`, `BALDA_COMMIT`, and a digest-pinned `BALDA_BASE_IMAGE`. Publish Backoffice through `k8s:mf:backoffice:publish` with `BACKOFFICE_REVISION`.
 3. In `terragrunt/mf/balda/terragrunt.hcl`, pin the published Core image digest and source revision. Run `task worktree:run PROJECT=assistant WORK=<work> TARGET=k8s:mf:plan` and apply the reviewed plan with `TARGET=k8s:mf:apply`. Wait for Core readiness before changing the Backoffice image pin. Plan and apply the Backoffice pin separately.
