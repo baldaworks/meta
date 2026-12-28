@@ -1,13 +1,15 @@
 ---
 name: balda-tests
-description: Write, review, debug or speed up Go tests in baldaworks/balda (Core, Gateway and CLI). Use for suite selection, build tags, SQLite and PostgreSQL fixtures, race failures, timeouts and duplicate coverage. The standalone Laravel Go Backoffice has its own testing conventions.
+description: Write, review, debug or speed up tests and CI for baldaworks/balda (Core, Gateway and CLI) and baldaworks/backoffice (Laravel Go, Inertia and Playwright). Use for suite selection, Go build tags, isolated fixtures, SQLite, PostgreSQL, Redis, browser checks, race failures, timeouts and duplicate coverage.
 ---
 
-# Balda Go tests
+# Balda and Backoffice tests
 
-Read the target checkout's `AGENTS.md`, `CONTRIBUTING.md` and
-`docs/architecture/testing-and-evals.md`. Check the nearest tests for the
-same contract. Paths below are relative to the Balda repository.
+Read the target checkout's instructions, Taskfile and nearby tests for the same
+contract. For Balda read `CONTRIBUTING.md` and `docs/architecture/testing-and-evals.md`.
+For Backoffice read the regression section in `README.md` and use
+`testing-laravel-go-apps` for Laravel assertions and fakes. Paths are
+relative to the selected repository.
 
 ## Choose the smallest test that can catch the failure
 
@@ -20,7 +22,7 @@ cases before adding coverage. Avoid checks for names of removed features.
 | --- | --- | --- | --- |
 | Logic with in-memory fakes, no database, listeners or child processes | `_test.go` | `unit \|\| (!integration && !e2e)` | `test` |
 | Real storage, broker, socket or child process | `_integration_test.go` | `integration` | `test:integration` |
-| Product flow through CLI, HTTP or application lifecycle | `_e2e_test.go` | `e2e` | `test:e2e` |
+| Product flow through the CLI, a browser or a running application | `_e2e_test.go` | `e2e` | `test:e2e` |
 
 Put the constraint above the package declaration with a blank line after it.
 The filename alone does not select a suite. For example, a unit file starts with
@@ -42,7 +44,42 @@ projector writes. Replay after restart needs durable state and belongs in
 `projector_integration_test.go`. Keep shared transport cases in the common
 matrix and adapter-specific behavior beside the adapter.
 
-## Keep database setup cheap and isolated
+## Backoffice
+
+Keep plain `go test ./...` and `test` unit-only. Test pure request and redirect
+logic in its package. Treat Laravel feature requests through a loopback Core
+as integration tests, even when the Core handler serves synthetic data.
+
+- In `tests/feature`, use `newCoreClient` for authenticated Inertia requests.
+  Use `serveCore` and a fresh Laravel test client when checking anonymous,
+  passkey or bearer credentials. Keep handlers and mutable state per case.
+  The Core URL is process-wide, so these cases cannot use `t.Parallel()`.
+- `core_fixture_test.go` serves both integration and e2e. Keep browser data
+  out of persistence tests. For session restarts, migrate one disposable
+  database once, close the app and reopen it with the same key and cookies.
+  Verify logout with the old cookie. Keep real migration checks on empty
+  or historical inputs. Backoffice owns its Laravel schema.
+- Use Playwright for rendering, focus, navigation and interactions. Keep
+  existing desktop, mobile and bearer scenarios isolated. Select the suite
+  with the `e2e` tag. Use the Taskfile to build assets and install Chromium.
+  Live browser scripts require the documented disposable Core and preview.
+  Never point a mutating fixture at a deployed instance.
+
+Run from the workspace root with the plain worktree name in `WORK`.
+
+```sh
+task worktree:run PROJECT=backoffice WORK="$WORK" TARGET=test
+RUN='^TestSessionPersistence$' task worktree:run PROJECT=backoffice WORK="$WORK" TARGET=test:integration
+task worktree:run PROJECT=backoffice WORK="$WORK" TARGET=test:e2e
+```
+
+Clear `RUN` to run all cases. `test:all` runs all three suites separately.
+`browser:test` aliases `test:e2e`. CI additionally runs `test:postgres-sessions`
+and `test:redis` with disposable Docker containers. Keep these checks
+explicit. Check that named tests actually ran. Compare test names and
+skip events before and after changing tags or removing duplicate setup.
+
+## Balda database fixtures
 
 Outside `internal/apps/balda/state`, use the existing `statetest` package
 from `internal/apps/balda/statetest`. A typical integration fixture opens
@@ -72,7 +109,7 @@ t.Cleanup(func() { _ = provider.Close() })
   PostgreSQL cases can reuse a reset schema. Close handles and remove any
   triggers or functions the case installs. Use disposable databases only.
 
-## Exercise and measure
+## Exercise and measure Balda
 
 Run from the workspace root. Set `WORK` to the plain name of the worktree
 being edited. The equivalent `task balda:test` family runs the pinned checkout.

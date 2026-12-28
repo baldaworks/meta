@@ -72,11 +72,13 @@ for an embedded toolbar and `pages/ChatArchive.tsx` for a standalone card.
 
 Run the browser suite for UI changes. It builds the app and tests synthetic
 Core data in Chromium at 1280 and 390 px, including a mobile bearer session.
-Run the Go suite for changed server behavior.
+Use `balda-tests` for suite selection and fixtures. Run the unit and integration
+suites for changes to server behavior, including Laravel routes and Inertia props.
 
 ```sh
-task worktree:run PROJECT=backoffice WORK=ui-review TARGET=browser:test
 task worktree:run PROJECT=backoffice WORK=ui-review TARGET=test
+task worktree:run PROJECT=backoffice WORK=ui-review TARGET=test:integration
+task worktree:run PROJECT=backoffice WORK=ui-review TARGET=test:e2e
 ```
 
 Add targeted regression coverage for gaps. In Playwright, inspect desktop and

@@ -12,10 +12,10 @@ dependencies:
   - .agents/skills/balda-backoffice
   - .agents/skills/balda-backoffice/SKILL.md
   deployed_file_hashes:
-    .agents/skills/balda-backoffice/SKILL.md: sha256:bd0e86f5015ac839d48e71da0b93684904a35f65ed58adae3ff46422e66d80d4
+    .agents/skills/balda-backoffice/SKILL.md: sha256:d144338173350b9b56c77a62e29e09ec8a12712e4568e1359406d79cd395d28a
   source: local
   local_path: ./skills/balda-backoffice
-  content_hash: sha256:2551113eee925ed90dab597eb8f37e82067ec87ecd6748f0653d7c02cd988cfa
+  content_hash: sha256:870604147375d166e6f9cf189ef5600cb59121d4bee8f33f557452f277ee6070
 - repo_url: _local/balda-tests
   name: balda-tests
   version: unknown
@@ -24,10 +24,10 @@ dependencies:
   - .agents/skills/balda-tests
   - .agents/skills/balda-tests/SKILL.md
   deployed_file_hashes:
-    .agents/skills/balda-tests/SKILL.md: sha256:7f36e476934829936ed29fd0c3ea5ea9f3e086d9147fcc65e0a93ac781690b42
+    .agents/skills/balda-tests/SKILL.md: sha256:dc5cc4d6b29a796511961e06ccdfe343857319c81d2e08bc970ecb536a41bc9d
   source: local
   local_path: ./skills/balda-tests
-  content_hash: sha256:351da66083af3caf7da889787cb2de32e278be5afe4b4b399c8189e4dd5b809c
+  content_hash: sha256:23218b4edfe32f6b5db10f295ad5dc8ba0402520545dbeb83debe22b1a68fb8c
 - repo_url: google-labs-code/stitch-skills
   name: stitch::react-components
   host: github.com
@@ -707,7 +707,7 @@ deployments:
   owners:
   - ./skills/balda-backoffice
   active_owner: ./skills/balda-backoffice
-  content_hash: sha256:bd0e86f5015ac839d48e71da0b93684904a35f65ed58adae3ff46422e66d80d4
+  content_hash: sha256:d144338173350b9b56c77a62e29e09ec8a12712e4568e1359406d79cd395d28a
 - kind: project-relative
   target: codex
   value: .agents/skills/balda-tests
@@ -725,7 +725,7 @@ deployments:
   owners:
   - ./skills/balda-tests
   active_owner: ./skills/balda-tests
-  content_hash: sha256:7f36e476934829936ed29fd0c3ea5ea9f3e086d9147fcc65e0a93ac781690b42
+  content_hash: sha256:dc5cc4d6b29a796511961e06ccdfe343857319c81d2e08bc970ecb536a41bc9d
 - kind: project-relative
   target: codex
   value: .agents/skills/code-to-design

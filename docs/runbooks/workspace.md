@@ -106,8 +106,11 @@ On first checkout, `task init` applies the recorded project pins and then runs `
 
 For skills available across projects, run `task apm:install GLOBAL=true`. This installs the packages for the current user in all targets listed in [apm.yml](../../apm.yml), currently Codex and OpenCode. Rerun it after a manifest update if you use the global installation.
 
-Use `$balda-tests` for Go tests in Balda Core. The [skill](../../skills/balda-tests/SKILL.md)
-covers suite selection, isolated database fixtures and focused test runs.
+Use `$balda-tests` for Balda Core, Gateway, CLI and Backoffice. The
+[skill](../../skills/balda-tests/SKILL.md) covers suite selection, isolated
+database fixtures, Laravel HTTP tests and Playwright. In Backoffice, use
+`test` for units, `test:integration` for HTTP and storage, and `test:e2e`
+for Chromium. Run `test:postgres-sessions` and `test:redis` separately with Docker.
 To check local skill sources against the installed copies, run `task apm:check-local`.
 
 ### Add or update a skill
