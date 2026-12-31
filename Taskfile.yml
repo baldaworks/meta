@@ -64,6 +64,11 @@ tasks:
     cmds:
       - git {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
 
+  balda:publish-quickstart:
+    desc: Publish the Quickstart images for Balda main under immutable commit tags
+    cmds:
+      - gh workflow run simple-image.yml --repo baldaworks/balda --ref main
+
   review:run:
     desc: Inspect or retry a GitHub Actions run (pass gh run arguments after --)
     cmds:

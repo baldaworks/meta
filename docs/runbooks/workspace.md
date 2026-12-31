@@ -100,6 +100,18 @@ task review:run -- view "$RUN_ID" -R baldaworks/balda --log-failed
 task review:run -- download "$RUN_ID" -R baldaworks/balda -n test-timing -D "/tmp/balda-timing-$RUN_ID"
 ```
 
+For a Balda Quickstart release, publish from the verified main commit. Use the successful run's full commit SHA as `REVISION`. Resolve and pull the three images anonymously, then run the browser checks on separate disposable projects. The pin task copies both tested files into the checkout for review.
+
+```sh
+task balda:publish-quickstart
+task review:run -- list -R baldaworks/balda -w simple-image.yml -L 1 --json headSha,conclusion
+REVISION="$REVISION" task worktree:run PROJECT=balda WORK="$WORK" TARGET=quickstart:bundle
+tree=$(task --silent worktree:git PROJECT=balda WORK="$WORK" -- rev-parse --show-toplevel)
+SIMPLE_COMPOSE="$tree/dist/simple/compose.yaml" task worktree:run PROJECT=balda WORK="$WORK" TARGET=backoffice:browser:simple
+ADVANCED_COMPOSE="$tree/dist/advanced/compose.yaml" task worktree:run PROJECT=balda WORK="$WORK" TARGET=backoffice:browser:advanced
+task worktree:run PROJECT=balda WORK="$WORK" TARGET=quickstart:pin
+```
+
 After merging the project branches, [update their shared pins](#change-a-shared-pin). Remove each clean worktree when finished. Removal keeps the local branch and stops if the worktree has pending changes.
 
 ```sh
