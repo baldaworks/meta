@@ -64,6 +64,11 @@ tasks:
     cmds:
       - git {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
 
+  review:run:
+    desc: Inspect or retry a GitHub Actions run (pass gh run arguments after --)
+    cmds:
+      - gh run {{range .CLI_ARGS_LIST}}{{shellQuote .}} {{end}}
+
   review:pr:
     desc: Manage a GitHub pull request (pass gh pr arguments after --)
     cmds:

@@ -93,6 +93,13 @@ task worktree:run PROJECT=knowl WORK=chat-fix TARGET=wiki:validate
 
 `worktree:run` uses the Taskfile in the selected worktree. Root commands such as `task balda:arch-lint` still use the pinned checkout. For projects without a Taskfile, add, list and remove are available.
 
+Use the run ID from the failed check to inspect GitHub Actions. Balda's general Go job stores individual failures in the `test-timing` artifact under `test.log`.
+
+```sh
+task review:run -- view "$RUN_ID" -R baldaworks/balda --log-failed
+task review:run -- download "$RUN_ID" -R baldaworks/balda -n test-timing -D "/tmp/balda-timing-$RUN_ID"
+```
+
 After merging the project branches, [update their shared pins](#change-a-shared-pin). Remove each clean worktree when finished. Removal keeps the local branch and stops if the worktree has pending changes.
 
 ```sh
